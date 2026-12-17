@@ -184,6 +184,18 @@ public class TimeUtilsTest {
     // 26h3m15s
     assertEquals("2020-01-16T02:03:15Z", TimeUtils.zonedDateTime(date, T26_03_15, UTC).toString());
     assertEquals("2020-01-13T21:56:45Z", TimeUtils.zonedDateTime(date, -T26_03_15, UTC).toString());
+
+    // Exactly one and two days before midnight
+    assertEquals("2020-01-14T00:00Z", TimeUtils.zonedDateTime(date, -86400, UTC).toString());
+    assertEquals("2020-01-13T00:00Z", TimeUtils.zonedDateTime(date, -172800, UTC).toString());
+  }
+
+  @Test
+  void timeToStrWholeNegativeDays() {
+    assertEquals("0:00-1d", TimeUtils.timeToStrCompact(-86400));
+    assertEquals("00:00:00-1d", TimeUtils.timeToStrLong(-86400));
+    assertEquals("0:00-2d", TimeUtils.timeToStrCompact(-172800));
+    assertEquals("00:00:00-2d", TimeUtils.timeToStrLong(-172800));
   }
 
   @Test
